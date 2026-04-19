@@ -1,0 +1,25 @@
+services:
+  pool-demo:
+    build: .
+    image: pool-demo:dev
+    env_file: .env
+    volumes:
+      - .:/app
+      - ./models:/app/models
+      - ./demo_output:/app/demo_output
+      - pool_demo_cache:/app/cache
+    command: python demo.py
+
+  pool-demo-smoke:
+    image: pool-demo:dev
+    build: .
+    env_file: .env.example
+    volumes:
+      - .:/app
+      - ./demo_output:/app/demo_output
+      - pool_demo_cache:/app/cache
+    command: python smoke_test.py
+
+volumes:
+  pool_demo_cache:
+
